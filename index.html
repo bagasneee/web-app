@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111827">
+<title>MAHORAGA Device Center</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--card:#151d32;--line:#293653;--muted:#9aa8c4;--text:#f4f7ff;--accent:#8b7cff;--accent2:#43c6ac}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#30245f 0,transparent 38%),linear-gradient(160deg,#0b1020,#111a2d 65%,#101329);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh;padding:22px 16px 30px}
+.wrap{max-width:520px;margin:auto}.brand{display:flex;align-items:center;gap:12px;margin:5px 0 24px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#9b8cff,#4b9dff);display:grid;place-items:center;font-weight:900;font-size:18px;box-shadow:0 8px 30px #6d5cff55}.brand strong{display:block;font-size:17px;letter-spacing:.8px}.brand span{color:var(--muted);font-size:12px}
+.hero{padding:22px;border:1px solid #ffffff1c;border-radius:25px;background:linear-gradient(135deg,#222c49dd,#171d34ee);box-shadow:0 18px 45px #0005}.eyebrow{color:#b7afff;font-size:11px;font-weight:800;letter-spacing:1.7px}.hero h1{font-size:26px;line-height:1.12;margin:8px 0}.hero p{font-size:13px;color:#b7c2dc;line-height:1.55;margin:0}
+.card{margin-top:14px;padding:18px;border-radius:21px;background:#151e33;border:1px solid #ffffff12}.card h2{font-size:15px;margin:0 0 12px}.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #ffffff10;font-size:13px}.row:last-child{border:0}.row span:first-child{color:var(--muted)}.row b{text-align:right;max-width:62%;overflow-wrap:anywhere}
+.notice{font-size:12px;line-height:1.55;color:#b8c4dc;background:#10182a;border:1px solid #ffffff13;border-radius:15px;padding:13px;margin-top:14px}
+.consent{display:flex;align-items:flex-start;gap:10px;margin:17px 0 14px;font-size:12px;line-height:1.5;color:#d6def1}.consent input{width:18px;height:18px;accent-color:#8b7cff;flex:none;margin-top:1px}
+button{width:100%;border:0;border-radius:15px;padding:15px 16px;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(100deg,#806cff,#4b8cff);box-shadow:0 10px 25px #6258e044}
+button:disabled{opacity:.4;box-shadow:none}#status{min-height:20px;text-align:center;font-size:12px;color:#a9d9cb;margin-top:12px}.foot{text-align:center;color:#72809d;font-size:10px;margin:18px 0 0}
+
+/* animasi V47 */
+body::before,body::after{content:"";position:fixed;width:320px;height:320px;border-radius:50%;filter:blur(80px);opacity:.35;z-index:-1;pointer-events:none;animation:drift 12s ease-in-out infinite alternate}
+body::before{background:#7c5cff;top:-80px;left:-100px}
+body::after{background:#22c7b8;bottom:-80px;right:-100px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(90px,120px) scale(1.35)}}
+.brand,.hero,.card,.notice,.consent,#send{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.hero{animation-delay:.08s}.card{animation-delay:.16s}.notice{animation-delay:.24s}.consent{animation-delay:.3s}#send{animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(28px) scale(.96)}}
+.logo{animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-5px) rotate(5deg);box-shadow:0 14px 40px #6d5cffaa}}
+.hero{position:relative;overflow:hidden;backdrop-filter:blur(18px)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff1c 50%,transparent 65%);transform:translateX(-100%);animation:shine 4s ease-in-out infinite}
+@keyframes shine{55%,100%{transform:translateX(100%)}}
+.row{animation:slide .5s ease both}
+.row:nth-of-type(1){animation-delay:.3s}.row:nth-of-type(2){animation-delay:.36s}.row:nth-of-type(3){animation-delay:.42s}.row:nth-of-type(4){animation-delay:.48s}.row:nth-of-type(5){animation-delay:.54s}.row:nth-of-type(6){animation-delay:.6s}.row:nth-of-type(7){animation-delay:.66s}
+@keyframes slide{from{opacity:0;transform:translateX(-18px)}}
+button{background-size:220% 100%;transition:transform .15s,opacity .3s}
+button:not(:disabled){animation:flow 3s linear infinite;background-image:linear-gradient(100deg,#806cff,#4b8cff,#43c6ac,#806cff)}
+button:active{transform:scale(.96)}
+@keyframes flow{to{background-position:-220% 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="brand"><div class="logo">MH</div><div><strong>MAHORAGA DEVICE CENTER</strong><span>Informasi perangkat secara transparan</span></div></div>
+ <section class="hero">
+  <div class="eyebrow">DEVICE PROFILE · OPT-IN</div>
+  <h1>Kenali perangkatmu.</h1>
+  <p>Periksa informasi teknis yang tersedia dari browser Telegram. Kamu menentukan apakah laporan ini dikirim ke bot.</p>
+ </section>
+ <section class="card">
+  <h2>Pratinjau informasi perangkat</h2>
+  <div class="row"><span>Sistem & browser</span><b id="os">Mendeteksi…</b></div>
+  <div class="row"><span>Model perangkat</span><b id="model">Tidak selalu tersedia</b></div>
+  <div class="row"><span>Ukuran layar</span><b id="screen">—</b></div>
+  <div class="row"><span>CPU threads</span><b id="cpu">Tidak tersedia</b></div>
+  <div class="row"><span>Perkiraan RAM</span><b id="ram">Tidak tersedia</b></div>
+  <div class="row"><span>Bahasa / zona waktu</span><b id="locale">—</b></div>
+  <div class="row"><span>Jaringan</span><b id="network">Tidak tersedia</b></div>
+ </section>
+ <div class="notice"><b>Privasi:</b> tidak mengumpulkan alamat IP, GPS, kontak, foto, file, kapasitas penyimpanan penuh, atau data aplikasi lain. Model dan RAM bisa tidak tersedia karena pembatasan browser. Informasi berasal dari browser dan dapat tidak akurat.</div>
+ <label class="consent"><input type="checkbox" id="consent"><span>Saya setuju mengirim informasi teknis yang ditampilkan di atas kepada bot MAHORAGA agar admin dapat melihatnya. Saya memahami bahwa data ini bersifat perkiraan.</span></label>
+ <button id="send" disabled>Kirim informasi perangkat</button>
+ <div id="status"></div>
+ <div class="foot">MAHORAGA · Pengiriman hanya setelah persetujuan</div>
+</div>
+<script>
+(function(){
+ const tg=window.Telegram&&window.Telegram.WebApp;
+ if(tg){tg.ready();tg.expand();}
+ const ua=navigator.userAgent||"";
+ function detectOS(){
+  if(/Android/i.test(ua))return "Android";
+  if(/iPhone|iPad|iPod/i.test(ua))return "iOS / iPadOS";
+  if(/Windows/i.test(ua))return "Windows";
+  if(/Mac OS/i.test(ua))return "macOS";
+  if(/Linux/i.test(ua))return "Linux";
+  return navigator.platform||"Tidak diketahui";
+ }
+ function detectBrowser(){
+  if(/Edg\//.test(ua))return "Edge";
+  if(/Firefox\//.test(ua))return "Firefox";
+  if(/Chrome\//.test(ua))return "Chrome / Chromium";
+  if(/Safari\//.test(ua))return "Safari";
+  return "Browser tidak dikenali";
+ }
+ function detectModel(){
+  const m=ua.match(/Android[^;)]*;\s*([^;)]+)(?:\sBuild\/[^;)]+)?/i);
+  if(m&&m[1])return m[1].trim().slice(0,80);
+  return "Tidak diekspos browser";
+ }
+ const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ const info={
+  action:"device_report",consent:false,
+  model:detectModel(),os:detectOS(),browser:detectBrowser(),
+  platform:(tg&&tg.platform)||navigator.platform||"Tidak diketahui",
+  language:navigator.language||"Tidak diketahui",
+  timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone||"Tidak diketahui"),
+  screen:(screen.width+" × "+screen.height+" px, DPR "+(devicePixelRatio||1)),
+  viewport:(innerWidth+" × "+innerHeight+" px"),
+  cpu_threads:navigator.hardwareConcurrency||null,
+  ram_gb:navigator.deviceMemory?(navigator.deviceMemory+" GB (perkiraan)"):null,
+  network:conn?((conn.effectiveType||"")+(conn.downlink?" · "+conn.downlink+" Mbps":""))||"Tersedia, detail terbatas":"Tidak tersedia"
+ };
+ document.getElementById("os").textContent=info.os+" · "+info.browser;
+ document.getElementById("model").textContent=info.model;
+ document.getElementById("screen").textContent=info.screen;
+ document.getElementById("cpu").textContent=info.cpu_threads||"Tidak tersedia";
+ document.getElementById("ram").textContent=info.ram_gb||"Tidak tersedia";
+ document.getElementById("locale").textContent=info.language+" · "+info.timezone;
+ document.getElementById("network").textContent=info.network;
+ const check=document.getElementById("consent"),send=document.getElementById("send"),status=document.getElementById("status");
+ check.addEventListener("change",()=>send.disabled=!check.checked);
+ send.addEventListener("click",()=>{
+  if(!check.checked)return;
+  if(!tg||!tg.sendData){status.textContent="Buka Mini App melalui tombol di bot Telegram.";return;}
+  info.consent=true;
+  try{tg.sendData(JSON.stringify(info));status.textContent="Laporan dikirim. Kembali ke percakapan bot.";send.disabled=true;}
+  catch(e){status.textContent="Gagal mengirim. Silakan coba lagi.";}
+ });
+})();
+</script>
+</body>
+</html>
